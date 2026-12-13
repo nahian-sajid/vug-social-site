@@ -1,0 +1,131 @@
+---
+import '../styles/card.css';
+import { ART, BACKDROPS, MOODS, WORDS } from '../data/vug';
+import { url } from '../data/site';
+---
+<section class="section wrap" id="make">
+  <div class="head">
+    <h2>How do you feel? Make it a VUG.</h2>
+    <p class="lead">Pick a feeling, stick things on it, and send it to someone. No app, no sign-up.</p>
+  </div>
+
+  <div class="studio">
+    <div class="board">
+      <figure class="card" id="card">
+        <div class="photo" id="photo" role="group" aria-label="Your VUG. Select a sticker, then use the arrow keys to move it."></div>
+        <figcaption><span id="words" aria-live="polite">{WORDS[0]}</span></figcaption>
+      </figure>
+      <div class="tools" role="group" aria-label="Selected sticker">
+        <button type="button" disabled data-tool="left" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 14"/></svg></button>
+        <button type="button" disabled data-tool="right" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v5h-5M19.4 10A8 8 0 1 0 20 14"/></svg></button>
+        <button type="button" disabled data-tool="size" aria-label="Change size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
+        <button type="button" disabled data-tool="remove" aria-label="Remove sticker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 4h4M7 7l1 13h8l1-13"/></svg></button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <fieldset>
+        <legend>Pick a feeling</legend>
+        <div class="moods">
+          {MOODS.map((m, i) => (
+            <button type="button" data-mood={i} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${BACKDROPS[m.backdrop].color}`}>
+              <img src={url(ART[m.art].src)} alt="" width="80" height={Math.round(80 / ART[m.art].ratio)} loading="lazy" />{m.label}
+            </button>
+          ))}
+          <button type="button" data-mood="any"><span class="what" aria-hidden="true">?</span>Surprise</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Stick stuff on it</legend>
+        <div class="tray">
+          {ART.map((a, i) => i > 6 && (
+            <button type="button" data-art={i} aria-label={`Add ${a.label}`}>
+              <img src={url(a.src)} alt="" width="84" height={Math.round(84 / a.ratio)} loading="lazy" />
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Put something behind it</legend>
+        <div class="backs">
+          {BACKDROPS.map((b, i) => (
+            <button type="button" data-back={i} aria-label={b.label} aria-pressed={i === 0 ? 'true' : 'false'} style={`background-color:${b.color};${b.photo ? `background-image:url(${url(b.photo)})` : ''}`}></button>
+          ))}
+          <label class="own">
+            <input type="file" id="own" accept="image/*" class="sr" />
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+            Your photo
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="send">
+        <button class="btn" type="button" id="send">Send it</button>
+        <button class="btn white" type="button" id="save">Save picture</button>
+        <button class="other" type="button" id="reword">Different words</button>
+      </div>
+      <p class="note" id="note" role="status">The VUG lives inside the link itself. Nothing gets uploaded.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .head { max-width: 54rem; }
+  .head .lead { margin-top: 1.25rem; max-width: 38ch; }
+  .studio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: start; margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .board { position: sticky; top: 7rem; justify-self: center; width: min(100%, 30rem); }
+
+  .tools { display: flex; justify-content: center; gap: .5rem; margin-top: 2rem; }
+  .tools button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 15px; background: #fff; box-shadow: 0 4px 0 var(--cream-deep); cursor: pointer; transition: translate .1s, box-shadow .1s, opacity .2s; }
+  .tools button:active { translate: 0 4px; box-shadow: none; }
+  .tools button:disabled { opacity: .4; cursor: default; }
+  .tools svg, .own svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  fieldset { min-width: 0; margin: 0 0 2rem; padding: 0; border: 0; }
+  legend { padding: 0; margin-bottom: .8rem; font: 600 1.3rem/1.2 var(--display); }
+
+  .moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
+  .moods button { display: grid; justify-items: center; gap: .3rem; padding: .75rem .25rem .7rem; border: 0; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 var(--cream-deep); font: 600 1.0625rem/1.2 var(--display); cursor: pointer; transition: translate .12s, box-shadow .12s, background-color .2s; }
+  .moods button:hover { translate: 0 -2px; box-shadow: 0 7px 0 var(--cream-deep); }
+  .moods button:active { translate: 0 5px; box-shadow: none; }
+  .moods button[aria-pressed='true'] { background: var(--c); box-shadow: 0 5px 0 rgb(14 27 61 / .25); }
+  .moods img { height: 62px; width: auto; transition: scale .3s var(--spring), rotate .3s var(--spring); }
+  .moods button:hover img { scale: 1.1; rotate: -7deg; }
+  .what { height: 62px; display: grid; place-items: center; font-size: 2.6rem; }
+
+  .tray { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, 64px); grid-auto-columns: 84px; gap: .5rem; overflow-x: auto; overscroll-behavior-x: contain; padding: .9rem; border-radius: 24px; background: var(--sky); scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
+  .tray button { display: grid; place-items: center; padding: 2px; border: 0; background: none; cursor: pointer; transition: scale .25s var(--spring), rotate .25s var(--spring); }
+  .tray button:hover { scale: 1.14; rotate: -5deg; }
+  .tray img { max-height: 62px; width: auto; max-width: 80px; object-fit: contain; }
+
+  .backs { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+  .backs button { width: 46px; height: 46px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px var(--cream-deep); background-size: cover; background-position: center; cursor: pointer; transition: scale .25s var(--spring); }
+  .backs button:hover { scale: 1.1; }
+  .backs button[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--ink); }
+  .own { position: relative; display: inline-flex; align-items: center; gap: .5rem; min-height: 46px; padding: 0 1.1rem 0 .9rem; border-radius: 999px; background: #fff; box-shadow: 0 0 0 2px var(--cream-deep); font: 600 1rem/1 var(--display); cursor: pointer; }
+  .own:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .own:hover { background: var(--sky-light); }
+
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  .other { min-height: 44px; padding: 0 .5rem; border: 0; background: none; font: 600 1.0625rem/1 var(--display); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; cursor: pointer; }
+  .note { margin-top: 1.1rem; min-height: 3.2em; max-width: 46ch; font-size: 1rem; color: var(--ink-soft); }
+
+  @media (max-width: 56rem) {
+    .studio { grid-template-columns: minmax(0, 1fr); }
+    .board { position: static; width: min(100%, 25rem); }
+  }
+  @media (max-width: 30rem) {
+    .moods { gap: .5rem; }
+    .moods button { font-size: .9375rem; border-radius: 18px; }
+    .moods img, .what { height: 50px; }
+    .send .btn { flex: 1 0 auto; padding-inline: 1rem; }
+    .other { flex-basis: 100%; }
+  }
+</style>
+
+<script>
+  import { startStudio } from '../scripts/studio';
+  startStudio();
+</script>

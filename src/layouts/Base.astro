@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { url } from '../data/site';
+import fredoka from '../fonts/fredoka-latin-wght-normal.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: string;
+  noindex?: boolean;
+  share?: string;
+  /** Colour behind the header, also used for the mobile browser bar */
+  theme?: string;
+}
+const { title, description, lang = 'en', noindex = false, share = 'img/share.jpg', theme = '#A6E3F8' } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/index\.html$/, '/'), Astro.site);
+const image = new URL(url(share), Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content={theme} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VUG Social" />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_CA' : 'en_CA'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="VUG Social: when you can't say it, VUG it!" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="apple-itunes-app" content="app-id=1566899770" />
+    <link rel="icon" href={url('favicon.png')} type="image/png" />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    <link rel="preload" href={fredoka} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

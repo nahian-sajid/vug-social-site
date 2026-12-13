@@ -1,0 +1,106 @@
+---
+import { url } from '../data/site';
+
+// Wording follows the App Store listing. Recordings are from the current app.
+const PANELS = [
+  {
+    tone: 'pink',
+    title: 'Your people, all in one group.',
+    text: 'Start a private group and bring your friends in with a join code. Everything you send lands with them, not on a public page.',
+    extras: [
+      ['VugVote', 'Ask the group a question and let everyone pick.'],
+      ['Tell Me', "Answer each other's questions on camera."],
+      ['Chat', 'Stickers, GIFs, drawings, and a video call one tap away.'],
+    ],
+    poster: 'media/groups.webp',
+    alt: 'A group called Weekend Squad in the VUG Social app',
+    stuck: ['vuggies/kiss.webp', 'stickers/no-cap.webp'],
+  },
+  {
+    tone: 'mint',
+    title: "Make a stranger's day.",
+    text: 'In the Karmaverse, your VUG goes to someone random in the community. And one might be waiting for you.',
+    extras: [
+      ['Karma', 'Grows with every VUG you give.'],
+      ['VFeel', 'Share how today is going and see how everyone else is doing.'],
+      ['VUGs Across Canada', 'One mission: a VUG for everyone in the country.'],
+    ],
+    poster: 'media/karmaverse.webp',
+    video: 'media/karmaverse.mp4',
+    alt: 'The Karmaverse tab, with a VUG waiting to be opened',
+    stuck: ['vuggies/angel.webp', 'stickers/feeling-good.webp'],
+  },
+  {
+    tone: 'lilac',
+    title: 'Send a hug with a gift card in it.',
+    text: 'Attach a real gift card to a VUG when someone needs more than a sticker. Or win one yourself.',
+    extras: [
+      ['Gift cards', 'Sent right inside a VUG to a friend in the app.'],
+      ['Contests', 'Prize draws in the Community Hub. No purchase necessary.'],
+    ],
+    poster: 'media/community-hub.webp',
+    video: 'media/community-hub.mp4',
+    alt: 'The Community Hub, with gift cards and a live contest',
+    stuck: ['vuggies/smitten.webp', 'stickers/stan.webp'],
+  },
+];
+---
+<section id="app" class="stack" aria-labelledby="app-title">
+  <h2 id="app-title" class="wrap">Then there's the app.</h2>
+  {PANELS.map((p, i) => (
+    <article class={`panel wrap ${p.tone}`} style={`--i:${i}`}>
+      <div class="text">
+        <h3 class="display">{p.title}</h3>
+        <p class="lead">{p.text}</p>
+        <dl>
+          {p.extras.map(([name, what]) => <div><dt>{name}</dt><dd>{what}</dd></div>)}
+        </dl>
+      </div>
+      <div class="show">
+        <div class="phone">
+          {p.video
+            ? <video src={url(p.video)} poster={url(p.poster)} muted loop playsinline preload="none" disablepictureinpicture aria-label={p.alt} width="480" height="1042"></video>
+            : <img src={url(p.poster)} alt={p.alt} width="690" height="1500" loading="lazy" />}
+        </div>
+        <img class="a" data-pop src={url(p.stuck[0])} alt="" width="200" height="220" loading="lazy" />
+        <img class="b" data-pop style="--d:.12s" src={url(p.stuck[1])} alt="" width="150" height="130" loading="lazy" />
+      </div>
+    </article>
+  ))}
+</section>
+
+<style>
+  .stack { position: relative; }
+  .stack > h2 { padding-block: 0 clamp(2rem, 4vw, 3.5rem); text-align: center; }
+  .panel { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); min-height: 100svh; padding-block: 6.5rem 0; border-radius: clamp(2.5rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4.5rem) 0 0; overflow: clip; }
+  .pink { background: var(--pink); }
+  .mint { background: var(--mint); }
+  .lilac { background: var(--lilac); }
+
+  .text { padding-bottom: 4rem; }
+  .display { font-size: clamp(2.6rem, 5.2vw, 5.1rem); font-weight: 700; line-height: .96; letter-spacing: -.02em; }
+  .lead { margin-top: 1.4rem; max-width: 36ch; color: var(--ink); }
+  dl { display: grid; gap: .9rem; margin: 2.2rem 0 0; max-width: 34rem; }
+  dl div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: baseline; }
+  dt { font: 600 1.25rem/1.2 var(--display); }
+  dd { margin: 0; }
+
+  .show { position: relative; align-self: end; justify-self: center; width: clamp(15rem, 25vw, 21rem); height: min(78svh, 44rem); }
+  .show .phone { box-shadow: none; }
+  .a, .b { position: absolute; height: auto; filter: drop-shadow(0 4px 0 rgb(14 27 61 / .16)); }
+  .a { width: 48%; right: -30%; bottom: 7%; }
+  .b { width: 42%; left: -33%; top: 16%; }
+
+  /* Each panel stays put while the next slides over it, like VUGs on a pile */
+  @media (min-width: 56.01rem) and (min-height: 42rem) {
+    .panel { position: sticky; top: 0; }
+  }
+  @media (max-width: 56rem) {
+    .panel { grid-template-columns: 1fr; min-height: 0; gap: 2.75rem; padding-top: 4rem; margin-top: -2.5rem; }
+    .panel:first-of-type { margin-top: 0; }
+    .text { padding-bottom: 0; }
+    .show { width: min(60vw, 17rem); height: auto; aspect-ratio: 1 / 1.6; margin-bottom: 2.5rem; overflow: visible; }
+    .show .phone { height: 100%; overflow: hidden; border-radius: 2.2rem 2.2rem 0 0; padding-bottom: 0; }
+    dl div { grid-template-columns: 1fr; gap: .1rem; }
+  }
+</style>

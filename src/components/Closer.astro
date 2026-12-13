@@ -1,0 +1,98 @@
+---
+import Stores from './Stores.astro';
+import { FAQ } from '../data/faq';
+import { ART } from '../data/vug';
+import { EMAIL, url } from '../data/site';
+
+// Every promise here is already made in the Terms or the Privacy Policy.
+const PROMISES = [
+  ['No ads', 'No third-party ads anywhere in the app.'],
+  ['No selling your data', 'Not to advertisers, not to anyone.'],
+  ['Reports read within 24 hours', 'And you can block anyone, any time.'],
+];
+---
+<section class="section wrap vision">
+  <figure>
+    <img src={url('img/friends.webp')} alt="Five friends in a huddle, laughing down at the camera" width="1400" height="933" loading="lazy" />
+    <figcaption>the group chat, irl</figcaption>
+    <img class="stick" data-pop src={url('vuggies/sparkle.webp')} alt="" width="168" height="210" loading="lazy" />
+  </figure>
+  <div>
+    <h2>Feelings, but make it easy.</h2>
+    <p class="lead">Saying how you really feel is hard. VUG makes it easier to share real feelings with the people you care about, and to let them know they're seen.</p>
+    <ul class="promises">
+      {PROMISES.map(([name, what]) => (
+        <li>
+          <svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 84C20 64 4 46 4 27 4 13 15 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c13 0 24 9 24 23 0 19-16 37-46 57z" /></svg>
+          <div><h3>{name}</h3><p>{what}</p></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="wrap faq" id="faq">
+  <div>
+    <h2>Good questions.</h2>
+    <p class="lead">Got another one? Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+  </div>
+  <div class="list">
+    {FAQ.map(({ q, a }) => <details name="faq"><summary>{q}</summary><p>{a}</p></details>)}
+  </div>
+</section>
+
+<section class="section get" id="download">
+  <div class="wrap">
+    <h2>Go send a VUG!</h2>
+    <p class="lead">Free on iPhone and Android, in Canada.</p>
+    <div class="ways">
+      <div class="code"><img src={url('img/qr-ios.svg')} alt="QR code for VUG Social on the App Store" width="132" height="132" loading="lazy" /></div>
+      <Stores />
+      <div class="code"><img src={url('img/qr-android.svg')} alt="QR code for VUG Social on Google Play" width="132" height="132" loading="lazy" /></div>
+    </div>
+    <div class="crew" aria-hidden="true">
+      {ART.filter((a) => a.src.startsWith('vuggies') && !/smitten|snorkel/.test(a.id)).map((a, i) => (
+        <img src={url(a.src)} alt="" style={`--n:${(i * 0.14).toFixed(2)}s`} width="150" height={Math.round(150 / a.ratio)} loading="lazy" />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .vision { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 7vw, 7rem); align-items: center; }
+  figure { position: relative; padding: 14px 14px 72px; border-radius: 18px; background: #fff; box-shadow: 0 12px 0 rgb(14 27 61 / .12); rotate: -4deg; }
+  figure > img:first-child { border-radius: 8px; aspect-ratio: 1.15; object-fit: cover; }
+  figcaption { position: absolute; inset: auto 0 1.15rem; text-align: center; font: 600 1.6rem/1.2 var(--display); }
+  .stick { position: absolute; width: 27%; right: -9%; bottom: -9%; }
+  .vision .lead { margin-top: 1.4rem; max-width: 42ch; }
+  .promises { display: grid; gap: 1.25rem; margin-top: 2.25rem; }
+  .promises li { display: grid; grid-template-columns: 34px 1fr; gap: 1rem; align-items: start; }
+  .promises svg { width: 34px; fill: var(--red); margin-top: .1rem; }
+
+  .faq { display: grid; grid-template-columns: 1fr 1.5fr; gap: var(--gap) clamp(2rem, 6vw, 6rem); align-items: start; }
+  .faq h2 { font-size: clamp(2.6rem, 4.6vw, 4.4rem); }
+  .faq .lead { margin-top: 1rem; overflow-wrap: anywhere; }
+  details { border-radius: 24px; background: #fff; box-shadow: 0 5px 0 var(--cream-deep); margin-bottom: 1rem; }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.2rem 1.5rem; font: 600 1.3rem/1.25 var(--display); cursor: pointer; list-style: none; border-radius: 24px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; flex: none; width: 20px; height: 20px; background: conic-gradient(var(--ink) 0 0) 50% / 20px 4px no-repeat, conic-gradient(var(--ink) 0 0) 50% / 4px 20px no-repeat; transition: rotate .35s var(--spring); }
+  details[open] summary::after { rotate: 135deg; }
+  details p { padding: 0 1.5rem 1.4rem; max-width: 60ch; }
+
+  .get { text-align: center; padding-bottom: 0; overflow: clip; }
+  .get h2 { font-size: clamp(3.4rem, 10.5vw, 10rem); line-height: .9; }
+  .get .lead { margin-top: 1.4rem; }
+  .ways { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-top: 2rem; }
+  .code { padding: 12px; border-radius: 20px; background: #fff; box-shadow: 0 5px 0 var(--cream-deep); }
+  .code img { width: 136px; }
+  .crew { display: flex; justify-content: center; align-items: flex-end; gap: clamp(0rem, 1vw, 1rem); margin-top: clamp(4.5rem, 8vw, 7rem); }
+  .crew img { flex: 0 1 8.5rem; min-width: 0; height: auto; transform-origin: bottom; animation: hop 1.9s var(--n) cubic-bezier(.3, 0, .3, 1) infinite; }
+  @keyframes hop { 0%, 55%, 100% { transform: none; } 20% { transform: translateY(-34px) scale(.96, 1.05); } 36% { transform: scale(1.06, .93); } }
+
+  @media (max-width: 56rem) { .vision, .faq { grid-template-columns: 1fr; } }
+  @media (max-width: 47.9rem), (pointer: coarse) {
+    .code { display: none; }
+    .ways :global(.stores) { justify-content: center; }
+  }
+  @media (max-width: 47.9rem) { .crew img:nth-child(n + 7) { display: none; } }
+</style>

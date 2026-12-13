@@ -1,0 +1,81 @@
+---
+import Stores from './Stores.astro';
+import { ART } from '../data/vug';
+import { url } from '../data/site';
+
+// Order matters: phones get the first 12, everyone else gets all of them.
+const PILE = [
+  'vuggies/sparkle', 'stickers/tea', 'vuggies/kiss', 'stickers/no-cap', 'vuggies/silly', 'stickers/stan',
+  'vuggies/yell', 'stickers/oh-okay', 'stickers/rizz', 'vuggies/proud', 'stickers/feeling-good', 'vuggies/snorkel',
+  'stickers/bussin', 'vuggies/nerd', 'stickers/chill', 'vuggies/rose', 'stickers/killin-it', 'vuggies/smitten',
+  'stickers/over-it', 'vuggies/angel', 'stickers/whatever', 'stickers/vibes',
+].map((name) => ART.find((a) => a.src === `${name}.webp`)!);
+---
+<section class="hero" id="hero">
+  <div class="copy wrap">
+    <h1>
+      <span class="sr">When you can't say it, VUG it!</span>
+      <span class="line" aria-hidden="true">When you can't say it,</span>
+      <span class="blob" aria-hidden="true"><span>VUG it!</span></span>
+    </h1>
+    <p class="lead">Send virtual hugs to your people. Snap a photo or video, slap on cute stickers, and send the good vibes.</p>
+    <div class="actions">
+      <Stores />
+      <a class="btn white" href="#make">Make one right here</a>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="perch" id="perch"><div class="phone">
+      <img src={url('media/groups.webp')} alt="The VUG Social home screen: a group called Weekend Squad with buttons to Send a VUG, Open Chat, VugVote and Tell Me" width="690" height="1500" fetchpriority="high" />
+    </div></div>
+  </div>
+
+  <div class="pile" id="pile" aria-hidden="true">
+    {PILE.map((a) => (
+      <img src={url(a.src)} alt="" draggable="false" data-ratio={a.ratio} data-kind={a.src.split('/')[0]} width={300} height={Math.round(300 / a.ratio)} />
+    ))}
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; display: grid; grid-template-rows: auto 1fr; min-height: max(100svh, 46rem); overflow: clip; background: var(--sky); text-align: center; }
+  .copy { position: relative; z-index: 2; padding-top: clamp(6.5rem, 13.5vh, 8.5rem); }
+  h1 { display: grid; justify-items: center; font-size: min(8.4vw, 13.5vh, 8.6rem); }
+  .line { white-space: nowrap; animation: rise .7s var(--spring) both; }
+  .blob { position: relative; isolation: isolate; padding: .04em .26em .1em; margin-top: -.02em; font-size: 1.16em; animation: slap .6s .25s var(--spring) both; }
+  .blob::before { content: ''; position: absolute; inset: .03em 0 0; z-index: -1; background: var(--sun); box-shadow: 0 .08em 0 var(--sun-deep); border-radius: 42% 58% 46% 54% / 56% 44% 58% 42%; animation: morph 7s ease-in-out infinite; }
+  .blob span { display: inline-block; animation: wiggle 2.6s ease-in-out infinite; }
+  .lead { max-width: 36ch; margin: 1.6rem auto 0; color: var(--ink); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.6rem; }
+  .actions .btn { min-height: 58px; }
+
+  .stage { position: relative; min-height: clamp(15rem, 34vh, 24rem); margin-top: 2.25rem; }
+  .perch { position: absolute; top: 0; left: 50%; width: clamp(13rem, 21vw, 18.5rem); translate: -50% 0; animation: up .9s .1s var(--out) both; }
+  .phone { box-shadow: none; }
+  .actions :global(.stores) { justify-content: center; }
+
+  .pile { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .pile img { position: absolute; left: 0; top: 0; max-width: none; visibility: hidden; pointer-events: auto; cursor: grab; user-select: none; will-change: transform; filter: drop-shadow(0 3px 0 rgb(14 27 61 / .16)); }
+  .pile :global(img.live) { visibility: visible; }
+  .pile :global(img.held) { cursor: grabbing; filter: drop-shadow(0 14px 8px rgb(14 27 61 / .22)); z-index: 3; }
+
+  @keyframes rise { from { opacity: 0; translate: 0 40%; } }
+  @keyframes slap { from { opacity: 0; scale: 1.7; rotate: -10deg; } }
+  @keyframes up { from { translate: -50% 60%; } }
+  @keyframes morph { 50% { border-radius: 56% 44% 58% 42% / 44% 56% 42% 58%; rotate: -2deg; } }
+  @keyframes wiggle { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
+
+  @media (max-width: 47.9rem) {
+    .hero { min-height: 0; }
+    h1 { font-size: clamp(3.3rem, 17.5vw, 6rem); }
+    .line { white-space: normal; max-width: 7.5ch; }
+    .stage { min-height: 21rem; }
+    .perch { width: 12.5rem; }
+  }
+</style>
+
+<script>
+  import { startPile } from '../scripts/pile';
+  startPile(document.getElementById('pile')!, document.getElementById('perch')!);
+</script>

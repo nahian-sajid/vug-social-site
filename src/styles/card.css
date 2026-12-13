@@ -1,0 +1,10 @@
+/* The VUG itself. Shared by the studio and the page people receive. */
+.card { background: #fff; padding: 5%; padding-bottom: 0; border-radius: 22px; box-shadow: 0 12px 0 rgb(14 27 61 / .12); rotate: -2deg; }
+.card .photo { position: relative; aspect-ratio: 1; border-radius: 12px; background-size: cover; background-position: center; transition: background-color .3s; }
+.card figcaption { display: grid; place-items: center; min-height: 6.5rem; padding: .5rem; text-align: center; font: 700 clamp(1.5rem, 6vw, 2.2rem)/1.04 var(--display); letter-spacing: -.01em; text-wrap: balance; }
+.card .item { position: absolute; padding: 0; border: 0; background: none; translate: -50% -50%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.card .item img { width: 100%; pointer-events: none; filter: drop-shadow(0 2px 1px rgb(14 27 61 / .25)); }
+.card .item:active { cursor: grabbing; }
+.card .item[aria-pressed='true'] { outline: 3px dashed var(--ink); outline-offset: 4px; border-radius: 14px; }
+.card .item.new img { animation: stick .45s var(--spring) both; animation-delay: var(--d, 0s); }
+@keyframes stick { from { scale: 1.9; opacity: 0; rotate: 14deg; } }
