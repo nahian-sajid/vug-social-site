@@ -1,0 +1,89 @@
+@font-face { font-family: Fredoka; font-display: swap; font-weight: 300 700; src: url('../fonts/fredoka-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: Nunito; font-display: swap; font-weight: 200 1000; src: url('../fonts/nunito-latin-wght-normal.woff2') format('woff2'); }
+/* Metric-matched fallbacks: headlines don't jump when the real fonts arrive. */
+@font-face { font-family: 'Fredoka Fallback'; src: local('Arial Rounded MT Bold'), local('Arial Bold'), local('Arial'); size-adjust: 98%; ascent-override: 97%; descent-override: 24%; }
+
+:root {
+  --ink: #0E1B3D;
+  --ink-soft: #3C4766;
+  --cream: #FFF8EC;
+  --cream-deep: #E8DFCD;
+  --white: #fff;
+  --sky: #A6E3F8;
+  --sky-light: #DDF4FC;
+  --sky-deep: #5FC3E8;
+  --sun: #FFC83D;
+  --sun-deep: #E0A100;
+  --pink: #FF8FC4;
+  --pink-deep: #E25E9E;
+  --mint: #7FE8B5;
+  --mint-deep: #3FBF84;
+  --lilac: #B9A6FF;
+  --lilac-deep: #8F78E8;
+  --orange: #FF7A1A;
+  --red: #F0503C;
+
+  --display: Fredoka, 'Fredoka Fallback', system-ui, sans-serif;
+  --body: Nunito, system-ui, sans-serif;
+
+  --h1: clamp(3.4rem, 9.4vw, 9.4rem);
+  --h2: clamp(2.7rem, 6vw, 5.75rem);
+  --h3: clamp(1.45rem, 2vw, 1.8rem);
+  --lead: clamp(1.15rem, 1.5vw, 1.375rem);
+
+  --gap: clamp(1.25rem, 3vw, 2.5rem);
+  --section: clamp(5.5rem, 12vw, 10.5rem);
+  --edge: max(1.25rem, calc((100vw - 76rem) / 2));
+
+  --spring: cubic-bezier(.2, 1.5, .4, 1);
+  --out: cubic-bezier(.16, 1, .3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+/* clip on both: on body alone, phones still widen the page to fit stickers that hang off the edge */
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 600 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, figure, ul, ol, blockquote { margin: 0; }
+ul[class], ol[class] { padding: 0; list-style: none; }
+img, video, canvas, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .18em; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--sun); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 10px; }
+
+h1, h2, h3, .display { font-family: var(--display); font-weight: 700; line-height: .98; letter-spacing: -.015em; text-wrap: balance; }
+h1 { font-size: var(--h1); line-height: .92; letter-spacing: -.025em; }
+h2 { font-size: var(--h2); letter-spacing: -.02em; }
+h3 { font-size: var(--h3); font-weight: 600; line-height: 1.12; letter-spacing: -.005em; }
+.lead { font-size: var(--lead); line-height: 1.5; color: var(--ink-soft); text-wrap: pretty; }
+
+.wrap { padding-inline: var(--edge); }
+.section { padding-block: var(--section); position: relative; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 100; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 14px; }
+.skip:focus { top: 12px; }
+
+/* The chunky button from the original design: one shadow, it presses down. */
+.btn { --face: var(--sun); --side: var(--sun-deep); display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 52px; padding: .8rem 1.5rem; border: 0; border-radius: 18px; background: var(--face); color: var(--ink); box-shadow: 0 6px 0 var(--side); font: 600 1.125rem/1.1 var(--display); text-decoration: none; cursor: pointer; transition: translate .12s, box-shadow .12s; touch-action: manipulation; }
+.btn:hover { translate: 0 -2px; box-shadow: 0 8px 0 var(--side); }
+.btn:active { translate: 0 6px; box-shadow: 0 0 0 var(--side); }
+.btn[disabled] { opacity: .5; pointer-events: none; }
+.btn.white { --face: #fff; --side: #C9D6E3; }
+.btn.ink { --face: var(--ink); --side: #000; color: #fff; }
+.btn.small { min-height: 44px; padding: .6rem 1.1rem; font-size: 1rem; border-radius: 15px; box-shadow: 0 4px 0 var(--side); }
+.btn.small:active { translate: 0 4px; box-shadow: 0 0 0 var(--side); }
+
+/* Phone frame around real app screens */
+.phone { background: var(--ink); border-radius: 13.5% / 6.4%; padding: 2.6%; box-shadow: 0 14px 0 rgb(14 27 61 / .16); }
+.phone > * { width: 100%; border-radius: 11.5% / 5.3%; aspect-ratio: 544 / 1182; object-fit: cover; object-position: top; background: #fff; }
+
+/* Things slap into place as they scroll into view. Only hidden once JS is running. */
+.js [data-pop] { opacity: 0; scale: .82; rotate: -3deg; }
+.js [data-pop].in { opacity: 1; scale: 1; rotate: 0deg; transition: opacity .25s, scale .6s var(--spring), rotate .6s var(--spring); transition-delay: var(--d, 0s); }
+
+.still *, .still *::before, .still *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .js [data-pop] { opacity: 1; scale: 1; rotate: 0deg; }
+}

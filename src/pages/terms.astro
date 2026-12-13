@@ -1,0 +1,13 @@
+---
+import Legal from '../layouts/Legal.astro';
+import html from '../legal/terms.en.html?raw';
+import { url } from '../data/site';
+---
+<Legal
+  title="Terms of Service"
+  description="The rules for using VUG Social: your rights, our rights, gift cards, reporting and more."
+  intro="The rules for using VUG Social, written to be read. Please take a few minutes with them."
+  updated="Last updated: October 13, 2026"
+  html={html}
+  links={[{ label: 'Privacy Policy', href: url('privacy.html') }, { label: 'Français', href: url('conditions.html'), lang: 'fr' }]}
+/>

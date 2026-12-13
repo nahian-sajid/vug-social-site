@@ -1,0 +1,92 @@
+---
+/** Long-read layout for the legal pages. The text itself lives in src/legal and is never edited here. */
+import Base from './Base.astro';
+import { EMAIL } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  intro: string;
+  updated: string;
+  html: string;
+  links: { label: string; href: string; lang?: string }[];
+  lang?: 'en' | 'fr';
+}
+const { title, description, intro, updated, html, links, lang = 'en' } = Astro.props;
+const sections = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, text]) => ({ id, text }));
+const t = lang === 'fr'
+  ? { onPage: 'Sur cette page', questions: 'Des questions?' }
+  : { onPage: 'On this page', questions: 'Questions?' };
+---
+<Base title={`${title} | VUG Social`} description={description} lang={lang}>
+  <div lang={lang}>
+    <header class="wrap head">
+      <h1>{title}</h1>
+      <p class="lead">{intro}</p>
+      <p class="meta"><span>{updated}</span>{links.map((l) => <a href={l.href} lang={l.lang} hreflang={l.lang}>{l.label}</a>)}</p>
+    </header>
+    <div class="wrap body">
+      <details class="toc" open>
+        <summary>{t.onPage}</summary>
+        <nav aria-label={t.onPage}>
+          <ol>{sections.map((s) => <li><a href={`#${s.id}`} set:html={s.text} /></li>)}</ol>
+        </nav>
+        <p>{t.questions} <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+      </details>
+      <article set:html={html} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .head { padding-block: clamp(8rem, 17vh, 10rem) clamp(3rem, 5vw, 4.5rem); background: var(--sky); }
+  h1 { font-size: clamp(3rem, 8vw, 7.5rem); }
+  .head .lead { max-width: 46ch; margin-top: 1.4rem; color: var(--ink); }
+  .meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.6rem; font: 600 1.0625rem/1.4 var(--display); }
+  .meta a { padding-block: .25rem; text-decoration-thickness: 2px; }
+
+  .body { display: grid; grid-template-columns: 17rem minmax(0, 44rem); gap: clamp(2rem, 7vw, 7rem); align-items: start; padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--section); }
+  .toc { position: sticky; top: 6.75rem; margin-left: -.8rem; padding-left: .8rem; max-height: calc(100svh - 8rem); overflow: auto; overscroll-behavior: contain; font-size: 1rem; line-height: 1.35; }
+  .toc summary { font: 600 1.25rem/1.2 var(--display); list-style: none; }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc ol { display: grid; gap: .1rem; margin: .9rem 0 1.4rem; padding: 0; list-style: none; }
+  .toc li a { display: block; padding: .5rem .8rem; margin-left: -.8rem; border-radius: 12px; text-decoration: none; }
+  .toc li a:hover { background: #fff; }
+  .toc li a[aria-current] { background: var(--sun); }
+
+  article { font-size: 1.125rem; line-height: 1.7; font-weight: 500; }
+  article :global(h2) { margin: 3.25rem 0 1rem; font-size: clamp(1.75rem, 2.8vw, 2.3rem); line-height: 1.08; letter-spacing: -.01em; scroll-margin-top: 7rem; }
+  article :global(h2:first-child) { margin-top: 0; }
+  article :global(h3) { margin: 1.9rem 0 .6rem; }
+  article :global(p) { margin: 0 0 1.1rem; }
+  article :global(ul) { display: grid; gap: .7rem; margin: 0 0 1.4rem; padding-left: 1.3rem; }
+  article :global(li::marker) { color: var(--red); }
+  article :global(strong) { font-weight: 800; }
+  article :global(a) { font-weight: 700; overflow-wrap: anywhere; }
+
+  @media (max-width: 56rem) {
+    .body { grid-template-columns: minmax(0, 1fr); }
+    .toc { position: static; max-height: none; margin-left: 0; padding: 1.25rem 1.4rem; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 var(--cream-deep); }
+    .toc summary { cursor: pointer; min-height: 2rem; align-content: center; }
+    .toc li a:hover { background: var(--cream); }
+  }
+  @media print { .toc { display: none; } .body { display: block; } }
+</style>
+
+<script>
+  const toc = document.querySelector<HTMLDetailsElement>('.toc')!;
+  if (matchMedia('(max-width: 56rem)').matches) toc.open = false;
+
+  const links = new Map([...toc.querySelectorAll<HTMLAnchorElement>('li a')].map((a) => [a.hash.slice(1), a]));
+  const headings = [...document.querySelectorAll<HTMLElement>('article h2')];
+  let current = '';
+  const mark = () => {
+    const now = headings.filter((h) => h.getBoundingClientRect().top < 180).pop()?.id ?? headings[0].id;
+    if (now === current) return;
+    links.get(current)?.removeAttribute('aria-current');
+    links.get(now)?.setAttribute('aria-current', 'true');
+    current = now;
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>

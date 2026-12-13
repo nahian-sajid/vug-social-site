@@ -1,0 +1,13 @@
+---
+import Legal from '../layouts/Legal.astro';
+import html from '../legal/privacy.en.html?raw';
+import { url } from '../data/site';
+---
+<Legal
+  title="Privacy Policy"
+  description="What VUG Social collects, why, who helps run the app, and the choices you have. In plain words."
+  intro="What we collect, why, who helps us run the app, and the choices you have. In plain words."
+  updated="Effective date: October 13, 2026"
+  html={html}
+  links={[{ label: 'Terms of Service', href: url('terms.html') }, { label: 'Français', href: 'https://givevugs.com/politique-de-confidentialite/', lang: 'fr' }]}
+/>

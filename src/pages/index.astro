@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Studio from '../components/Studio.astro';
+import AppPanels from '../components/AppPanels.astro';
+import Thoughts from '../components/Thoughts.astro';
+import Mission from '../components/Mission.astro';
+import Closer from '../components/Closer.astro';
+import { APP_STORE, EMAIL, PLAY_STORE, SOCIAL } from '../data/site';
+
+const description = 'Send virtual hugs: photo and video messages wrapped in feel-good stickers. Make one right here, then get the app free on iPhone and Android in Canada.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', name: 'GiveVUGS Corp.', url: Astro.site, email: EMAIL, sameAs: SOCIAL.map(([, href]) => href),
+      address: { '@type': 'PostalAddress', addressLocality: 'Calgary', addressRegion: 'AB', addressCountry: 'CA' } },
+    { '@type': 'MobileApplication', name: 'VUG Social', operatingSystem: 'iOS, Android', applicationCategory: 'SocialNetworkingApplication',
+      description, installUrl: [APP_STORE, PLAY_STORE], offers: { '@type': 'Offer', price: 0, priceCurrency: 'CAD' } },
+  ],
+};
+---
+<Base title="VUG Social: when you can't say it, VUG it!" description={description}>
+  <script type="application/ld+json" is:inline slot="head" set:html={JSON.stringify(schema)} />
+  <Hero />
+  <Studio />
+  <AppPanels />
+  <Thoughts />
+  <Mission />
+  <Closer />
+</Base>

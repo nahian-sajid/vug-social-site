@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Stores from '../components/Stores.astro';
+import { url } from '../data/site';
+
+const BELIEFS = [
+  ['People over likes', 'Connection should be about the people, not the numbers under a post.', 'pink', 'smitten'],
+  ['Say how you feel', 'Your feelings deserve a place to land, even when the words are hard to find.', 'sun', 'kiss'],
+  ['Moments over scrolling', 'A minute that makes someone feel seen beats an hour of scrolling.', 'mint', 'chill'],
+];
+const FOUNDERS = [
+  { name: 'Rob Foster', role: 'President', photo: 'rob', tone: 'sun',
+    bio: "Rob has founded several Calgary companies, including Tekarra Projects. He brings deep experience in startups, business management and financing, and leads VUG Social's mission forward." },
+  { name: 'Vince Chao', role: 'Product Lead', photo: 'vince', tone: 'lilac',
+    bio: 'Vince is the visionary behind VUG and leads the work of turning the idea into a real app, drawing on business strategy, engineering, product development and lean startup experience from Tekarra Projects and MountainLED.' },
+];
+---
+<Base title="About | VUG Social" description="Social media forgot the social. Meet the Calgary team building VUG Social, a place for real connection with the people who matter most.">
+  <section class="hero wrap">
+    <h1>Social media forgot the <span>social.</span></h1>
+    <div class="intro">
+      <p class="lead">Mainstream apps are built for likes and followers. We built VUG Social for real connection, with the people who matter most.</p>
+      <img src={url('vuggies/kiss.webp')} alt="Vuggie blowing a kiss" width="230" height="252" />
+    </div>
+  </section>
+
+  <section class="section wrap why">
+    <h2>Why we built VUG</h2>
+    <div class="story">
+      <p>People feel more disconnected than ever. We're surrounded by endless feeds and distractions, yet staying close to the people we love has never felt harder.</p>
+      <p>We don't think it should be this way. The moments that matter aren't found in scrolling. They're in the bonds we share with friends and family.</p>
+      <p>So we built a place to share how you really feel, start conversations that mean something and stay close to your people, replacing mindless scrolling with moments that bring you together.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="believe">
+    <h2 id="believe">What we believe</h2>
+    <div class="beliefs">
+      {BELIEFS.map(([title, text, tone, vuggie]) => (
+        <article class={tone}>
+          <h3>{title}</h3>
+          <p>{text}</p>
+          <img data-pop src={url(`vuggies/${vuggie}.webp`)} alt="" width="210" height="220" loading="lazy" />
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <p class="display line">Technology should bring us closer, not pull us apart.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="founders">
+    <h2 id="founders">Meet the founders</h2>
+    <div class="people">
+      {FOUNDERS.map((f) => (
+        <article>
+          <div class={`face ${f.tone}`}><img src={url(`img/${f.photo}.webp`)} alt={f.name} width="165" height="165" loading="lazy" /></div>
+          <div>
+            <h3>{f.name}</h3>
+            <p class="role">{f.role}</p>
+            <p>{f.bio}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap end" id="download">
+    <h2>Come feel closer.</h2>
+    <p class="lead">Free on iPhone and Android, in Canada.</p>
+    <Stores />
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(8rem, 18vh, 11rem) clamp(3rem, 6vw, 5rem); background: var(--sky); }
+  h1 { max-width: 9.5ch; font-size: clamp(3.4rem, 11.5vw, 11rem); }
+  h1 span { color: #fff; -webkit-text-stroke: .07em var(--ink); paint-order: stroke fill; }
+  .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-top: 2rem; }
+  .intro .lead { max-width: 34ch; color: var(--ink); font-size: clamp(1.25rem, 1.9vw, 1.65rem); }
+  .intro img { width: clamp(7.5rem, 17vw, 14.5rem); margin-top: -9rem; }
+
+  .why { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--gap) clamp(2rem, 7vw, 7rem); }
+  .why h2 { max-width: 8ch; }
+  .story { display: grid; gap: 1.3rem; font-size: 1.25rem; line-height: 1.6; max-width: 58ch; }
+
+  .beliefs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  .beliefs article { display: flex; flex-direction: column; min-height: 27rem; padding: 2rem 2rem 0; border-radius: 36px; overflow: clip; }
+  .beliefs h3 { font-size: clamp(2rem, 2.9vw, 2.75rem); font-weight: 700; line-height: 1; }
+  .beliefs p { margin-top: .9rem; max-width: 28ch; }
+  .beliefs img { width: 13rem; height: auto; margin: auto auto -1.5rem; }
+  .pink { background: var(--pink); } .sun { background: var(--sun); } .mint { background: var(--mint); } .lilac { background: var(--lilac); }
+
+  .line { max-width: 15ch; margin-inline: auto; text-align: center; font-size: clamp(2.8rem, 7.4vw, 7rem); line-height: .95; letter-spacing: -.02em; }
+
+  .people { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); margin-top: 2.75rem; }
+  .people article { display: grid; grid-template-columns: 148px 1fr; gap: 1.75rem; align-items: start; }
+  .face { padding: 9px; border-radius: 50%; }
+  .face img { width: 100%; border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
+  .people h3 { font-size: 2.1rem; font-weight: 700; }
+  .role { margin: .3rem 0 .9rem; font: 500 1.125rem/1.2 var(--display); color: var(--ink-soft); }
+
+  .end { display: grid; justify-items: center; gap: 1.5rem; text-align: center; }
+  .end :global(.stores) { justify-content: center; }
+
+  @media (max-width: 56rem) {
+    .why, .people, .beliefs { grid-template-columns: 1fr; }
+    .why h2 { max-width: none; }
+    .beliefs article { min-height: 22rem; }
+  }
+  @media (max-width: 30rem) {
+    .intro { align-items: center; gap: 1rem; }
+    .intro img { margin-top: 0; }
+    .people article { grid-template-columns: 1fr; }
+    .face { width: 148px; }
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+import { url } from '../data/site';
+
+// Example thoughts, written for this page. Positions are percentages of the sky.
+const THOUGHTS = [
+  { text: 'ngl today was a lot', color: '#F0503C', x: 10, y: 30, s: 1.1 },
+  { text: 'i miss my grandma', color: '#B9A6FF', x: 27, y: 66, s: 0.86 },
+  { text: 'passed my driving test and told nobody', color: '#7FE8B5', x: 43, y: 22, s: 0.92 },
+  { text: 'why is making friends so hard after school', color: '#FFC83D', x: 56, y: 62, s: 1.18 },
+  { text: 'my dog is the only one who gets it', color: '#FF8FC4', x: 73, y: 24, s: 1 },
+  { text: "i said i'm fine. i'm not fine", color: '#FF7A1A', x: 88, y: 58, s: 0.94 },
+];
+---
+<section class="sky" id="thoughts">
+  <div class="wrap head">
+    <h2>Some things are hard to say out loud.</h2>
+    <p class="lead">So pop a thought. Write it down, tie it to a balloon, and let it go. Balloons float for two weeks, and people can send love back.</p>
+  </div>
+
+  <div class="air" id="air">
+    {THOUGHTS.map((t, i) => (
+      <div class="spot" style={`--x:${t.x}%;--y:${t.y}%;--s:${t.s};--c:${t.color};--t:${5 + i * 0.7}s;--n:-${i * 1.3}s`}>
+        <button type="button" class="balloon" aria-label={`Pop balloon ${i + 1}`}>
+          <span class="body" aria-hidden="true">?</span>
+          <svg class="string" viewBox="0 0 20 60" aria-hidden="true"><path d="M10 0c8 14-8 24 0 38s4 16 0 22" /></svg>
+        </button>
+        <p class="thought" hidden>{t.text}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="wrap foot">
+    <p class="tip"><span id="airTip">Go on, pop one.</span> <button type="button" id="refill" hidden>Blow them up again</button></p>
+    <div class="worry">
+      <img src={url('vuggies/nerd.webp')} alt="" width="120" height="160" loading="lazy" />
+      <div>
+        <h3>Heavier than a balloon?</h3>
+        <p>Post it in the Worryverse. Your name and photo are never shown, and people reply with support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sky { position: relative; z-index: 1; margin-top: -3rem; padding-block: clamp(6rem, 11vw, 9rem) var(--section); border-radius: clamp(2.5rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4.5rem) 0 0; background: linear-gradient(var(--sky), var(--sky-light) 70%, var(--cream)); overflow: clip; }
+  .head { text-align: center; }
+  .head h2 { max-width: 14ch; margin-inline: auto; }
+  .head .lead { max-width: 44ch; margin: 1.5rem auto 0; color: var(--ink); }
+
+  .air { position: relative; height: clamp(26rem, 46vw, 36rem); max-width: 82rem; margin: 2rem auto 0; }
+  .spot { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; display: grid; place-items: center; width: calc(clamp(6.2rem, 10.5vw, 9.5rem) * var(--s)); }
+  .spot > * { grid-area: 1 / 1; }
+  .balloon { width: 100%; padding: 0; border: 0; background: none; cursor: pointer; animation: drift var(--t) var(--n) ease-in-out infinite; }
+  .balloon:hover .body { scale: 1.06; }
+  .body { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1.18; border-radius: 50% 50% 50% 50% / 46% 46% 54% 54%; background: var(--c); box-shadow: inset -.6em -.7em 0 rgb(14 27 61 / .12); color: #fff; font: 700 2.6rem/1 var(--display); transition: scale .3s var(--spring); -webkit-text-stroke: 5px rgb(14 27 61 / .85); paint-order: stroke fill; }
+  .body::before { content: ''; position: absolute; left: 20%; top: 14%; width: 20%; height: 26%; border-radius: 50%; background: rgb(255 255 255 / .6); rotate: 28deg; }
+  .body::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 18px; height: 12px; translate: -50%; background: var(--c); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .string { width: 20px; margin: 4px auto 0; fill: none; stroke: var(--ink); stroke-width: 2; opacity: .45; }
+  .balloon.popped { visibility: hidden; pointer-events: none; }
+  .thought { z-index: 2; width: max-content; max-width: min(15rem, 44vw); padding: .9rem 1.15rem; border-radius: 22px 22px 22px 6px; background: #fff; box-shadow: 0 6px 0 rgb(14 27 61 / .12); font: 600 1.1875rem/1.25 var(--display); text-wrap: balance; animation: out .45s var(--spring); }
+  .thought[hidden] { display: none; }
+  @keyframes drift { 0%, 100% { translate: 0 -9px; rotate: -2.5deg; } 50% { translate: 0 11px; rotate: 2.5deg; } }
+  @keyframes out { from { scale: .3; opacity: 0; } }
+
+  .tip { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem; min-height: 44px; text-align: center; font: 600 1.25rem/1.3 var(--display); }
+  .tip button { min-height: 44px; padding: 0 .25rem; border: 0; background: none; font: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; cursor: pointer; }
+  .worry { display: flex; align-items: center; gap: 1.75rem; width: fit-content; margin: clamp(2.5rem, 5vw, 4rem) auto 0; padding: 1.5rem 2.25rem 1.5rem 1.75rem; border-radius: 34px; background: var(--ink); color: #fff; }
+  .worry img { width: 96px; height: auto; }
+  .worry p { margin-top: .5rem; max-width: 40ch; color: #D5DDF0; }
+
+  @media (max-width: 47.9rem) {
+    .air { height: 40rem; }
+    .spot:nth-child(1) { --x: 24% !important; --y: 14% !important; } .spot:nth-child(2) { --x: 73% !important; --y: 17% !important; }
+    .spot:nth-child(3) { --x: 30% !important; --y: 49% !important; } .spot:nth-child(4) { --x: 76% !important; --y: 51% !important; }
+    .spot:nth-child(5) { --x: 23% !important; --y: 83% !important; } .spot:nth-child(6) { --x: 71% !important; --y: 84% !important; }
+    .worry { gap: 1.1rem; padding: 1.4rem; align-items: flex-start; }
+    .worry img { width: 68px; }
+  }
+</style>
+
+<script>
+  import { burst } from '../scripts/confetti';
+
+  const air = document.getElementById('air')!;
+  const tip = document.getElementById('airTip')!;
+  const refill = document.getElementById('refill') as HTMLButtonElement;
+  const balloons = [...air.querySelectorAll<HTMLButtonElement>('.balloon')];
+  const thoughtOf = (b: HTMLElement) => b.nextElementSibling as HTMLElement;
+
+  // Announce popped thoughts to screen readers
+  const live = Object.assign(document.createElement('p'), { className: 'sr' });
+  live.setAttribute('role', 'status');
+  air.after(live);
+
+  balloons.forEach((b) => b.addEventListener('click', () => {
+    const box = b.getBoundingClientRect();
+    burst(box.left + box.width / 2, box.top + box.height * 0.4, 12);
+    b.classList.add('popped');
+    const thought = thoughtOf(b);
+    thought.hidden = false;
+    live.textContent = thought.textContent;
+    const left = balloons.filter((x) => !x.classList.contains('popped'));
+    tip.textContent = left.length ? 'Example thoughts. Real ones are in the app.' : "That's all of them.";
+    refill.hidden = left.length > 0;
+    // Keyboard users carry on from the next balloon instead of losing their place
+    if (document.activeElement === b || document.activeElement === document.body) (left[0] ?? refill).focus({ preventScroll: true });
+  }));
+
+  refill.addEventListener('click', () => {
+    balloons.forEach((b) => { b.classList.remove('popped'); thoughtOf(b).hidden = true; });
+    refill.hidden = true;
+    tip.textContent = 'Go on, pop one.';
+    balloons[0].focus({ preventScroll: true });
+  });
+</script>

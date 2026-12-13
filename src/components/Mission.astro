@@ -1,0 +1,46 @@
+---
+const STEPS = [
+  ['Give a VUG', 'Open the Karmaverse tab, tap Join the Mission, snap something and hit send.'],
+  ['Add your city', 'So Canada knows where the kindness came from.'],
+  ['Watch it spread', 'Swipe through what the rest of the country is sending, and send love back.'],
+];
+---
+<section class="mission" id="mission">
+  <div class="wrap top">
+    <h2>Everyone in Canada gets a VUG.</h2>
+    <p class="lead">That's the mission. Small messages of kindness, sent from coast to coast to coast, until every person in the country has been told they matter.</p>
+  </div>
+  <canvas id="canada" role="img" aria-label="Dot map of Canada with hearts travelling between cities, from Vancouver to St. John's and up to Iqaluit"></canvas>
+  <div class="wrap">
+    <ol class="steps">
+      {STEPS.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
+    </ol>
+    <div class="links">
+      <a class="btn ink" href="#download" data-get-app>Join the mission</a>
+      <a href="https://givevugs.com/partners/">Partner with us</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mission { position: relative; padding-block: var(--section); background: var(--sun); overflow: clip; }
+  .top { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--gap) clamp(2rem, 6vw, 6rem); align-items: end; }
+  .top h2 { font-size: clamp(3rem, 7.6vw, 7.4rem); line-height: .92; }
+  .top .lead { color: var(--ink); padding-bottom: .5rem; }
+  canvas { width: min(100%, 78rem); margin: clamp(1.5rem, 3vw, 3rem) auto; aspect-ratio: 1080 / 900; touch-action: pan-y; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); counter-reset: step; }
+  .steps li { counter-increment: step; padding-top: 1.1rem; border-top: 4px solid var(--ink); }
+  .steps h3::before { content: counter(step) '. '; }
+  .steps p { margin-top: .5rem; max-width: 34ch; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 3rem; }
+  .links > a:last-child { font: 600 1.125rem/1 var(--display); padding-block: .8rem; text-decoration-thickness: 2px; }
+  @media (max-width: 47.9rem) {
+    .top, .steps { grid-template-columns: 1fr; }
+    canvas { width: 118%; max-width: none; margin-inline: -9%; }
+  }
+</style>
+
+<script>
+  import { startMap } from '../scripts/map';
+  startMap(document.getElementById('canada') as HTMLCanvasElement);
+</script>

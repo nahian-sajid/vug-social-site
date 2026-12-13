@@ -1,0 +1,118 @@
+---
+/** The page people land on when someone sends them a VUG. The VUG itself is in the link, after the #. */
+import '../styles/card.css';
+import Base from '../layouts/Base.astro';
+import Stores from '../components/Stores.astro';
+import { url } from '../data/site';
+---
+<Base title="Someone sent you a VUG" description="Open it. It's a virtual hug, made just for you." noindex>
+  <section class="wrap" id="open">
+    <h1 id="title" tabindex="-1">Someone sent you a VUG.</h1>
+
+    <div class="mail" id="mail">
+      <figure class="card" id="card" hidden>
+        <div class="photo" id="photo" role="img"></div>
+        <figcaption id="words"></figcaption>
+      </figure>
+      <button type="button" class="envelope" id="envelope" aria-label="Open your VUG">
+        <span class="back"></span>
+        <span class="front"></span>
+        <span class="flap"></span>
+        <svg class="seal" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 84C20 64 4 46 4 27 4 13 15 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c13 0 24 9 24 23 0 19-16 37-46 57z" /></svg>
+      </button>
+    </div>
+
+    <p class="hint lead" id="hint">Tap the envelope to open it.</p>
+    <div class="after" id="after" hidden>
+      <a class="btn" href={url('#make')}>Send one back</a>
+      <p class="lead">In the app you can add your own video, music and words.</p>
+      <Stores />
+    </div>
+    <noscript><p class="lead">Opening a VUG needs JavaScript. You can still <a href={url()}>visit VUG Social</a>.</p></noscript>
+  </section>
+</Base>
+
+<style>
+  section { display: grid; justify-items: center; align-content: start; min-height: 100svh; padding-block: clamp(7rem, 15vh, 9rem) 5rem; background: var(--sky); text-align: center; overflow: clip; }
+  h1 { font-size: clamp(2.7rem, 6.4vw, 5.75rem); max-width: 14ch; outline: none; }
+  .mail { display: grid; place-items: center; width: min(27rem, 86vw); margin-top: clamp(2rem, 5vh, 3.5rem); }
+  .mail > * { grid-area: 1 / 1; }
+  .card { width: 100%; text-align: center; z-index: 1; animation: lift .8s var(--spring) both; }
+  .card[hidden] { display: none; }
+  .card .photo :global(.item) { cursor: default; }
+
+  .envelope { position: relative; width: 100%; aspect-ratio: 1.45; padding: 0; border: 0; background: none; cursor: pointer; perspective: 900px; animation: nudge 2.4s ease-in-out infinite; }
+  .envelope:hover { scale: 1.02; }
+  .envelope span { position: absolute; inset: 0; border-radius: 26px; }
+  .back { background: var(--sun-deep); box-shadow: 0 12px 0 rgb(14 27 61 / .16); }
+  .front { background: linear-gradient(to top right, #F2B526 49.6%, transparent 50%) 0 100% / 50% 52% no-repeat, linear-gradient(to top left, #F2B526 49.6%, transparent 50%) 100% 100% / 50% 52% no-repeat, var(--sun); clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%); }
+  .flap { background: #FFDC80; clip-path: polygon(0 0, 100% 0, 55% 58%, 50% 61%, 45% 58%); transform-origin: top; transition: transform .45s ease-in; }
+  .seal { position: absolute; left: 50%; top: 56%; width: 22%; translate: -50% -50%; fill: var(--red); stroke: #fff; stroke-width: 5; transition: scale .3s var(--spring); }
+  .envelope:hover .seal { scale: 1.15; }
+  .envelope.opening { animation: none; pointer-events: none; }
+  .envelope.opening .flap { transform: rotateX(180deg); }
+  .envelope.opening .seal { scale: 0; }
+  .envelope.gone { transition: opacity .35s, translate .5s ease-in; opacity: 0; translate: 0 70%; pointer-events: none; }
+
+  .hint { margin-top: 2rem; color: var(--ink); }
+  .after { display: grid; justify-items: center; gap: 1.5rem; margin-top: 3rem; }
+  .after[hidden] { display: none; }
+  .after .lead { color: var(--ink); }
+  .after :global(.stores) { justify-content: center; }
+  @keyframes nudge { 0%, 70%, 100% { rotate: 0deg; } 76%, 88% { rotate: -2.5deg; } 82%, 94% { rotate: 2.5deg; } }
+  @keyframes lift { from { translate: 0 45%; scale: .7; opacity: 0; } }
+</style>
+
+<script>
+  import { ART, WORDS } from '../data/vug';
+  import { url } from '../data/site';
+  import { decode, paintBackdrop, place } from '../scripts/card';
+  import { burst } from '../scripts/confetti';
+  import { isStill } from '../scripts/motion';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const envelope = $('envelope') as HTMLButtonElement, card = $('card'), photo = $('photo'), title = $('title'), hint = $('hint');
+  // Opening another link in the same tab only changes the part after the #
+  addEventListener('hashchange', () => location.reload());
+
+  const vug = decode(location.hash.slice(1));
+  if (!vug) {
+    title.textContent = 'This VUG got lost in the mail.';
+    hint.textContent = 'The link is missing a piece. Ask for it again, or make one yourself.';
+    $('mail').remove();
+    $('after').hidden = false;
+    $('after').querySelector('.btn')!.textContent = 'Make a VUG';
+  }
+
+  envelope.addEventListener('click', async () => {
+    if (!vug) return;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, isStill() ? 0 : ms));
+    const words = WORDS[vug.words];
+
+    paintBackdrop(photo, vug.backdrop);
+    photo.setAttribute('aria-label', `A VUG with ${vug.items.map((i) => ART[i.art].label).join(', ') || 'no stickers'}`);
+    $('words').textContent = words;
+    vug.items.forEach((item, n) => {
+      const el = document.createElement('span');
+      el.className = 'item new';
+      el.style.setProperty('--d', `${0.5 + n * 0.16}s`);
+      el.innerHTML = `<img src="${url(ART[item.art].src)}" alt="">`;
+      place(el, item);
+      photo.append(el);
+    });
+
+    envelope.classList.add('opening');
+    await wait(480);
+    envelope.classList.add('gone');
+    card.hidden = false;
+    title.textContent = 'You got a VUG!';
+    title.focus({ preventScroll: true });
+    hint.hidden = true;
+    await wait(520);
+    const box = card.getBoundingClientRect();
+    burst(box.left + box.width / 2, box.top + box.height / 2, 24);
+    envelope.remove();
+    await wait(700);
+    $('after').hidden = false;
+  });
+</script>
