@@ -17,6 +17,7 @@ import { url } from '../data/site';
       <li>
         <a class={p.tone} href={url(`blog/${p.slug}.html`)}>
           <time datetime={DATE.iso}>{DATE.label}</time>
+          <p class="stat"><b>{p.stat}</b> {p.statLabel}</p>
           <h2>{p.title}</h2>
           <p>{p.summary}</p>
           <span class="more">Read it</span>
@@ -30,8 +31,10 @@ import { url } from '../data/site';
   .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
   .posts a { display: flex; flex-direction: column; gap: .9rem; height: 100%; padding: 2rem; border-radius: 32px; box-shadow: 0 6px 0 rgb(14 27 61 / .14); text-decoration: none; transition: translate .15s var(--out), box-shadow .15s; }
   .posts a:hover { translate: 0 -3px; box-shadow: 0 9px 0 rgb(14 27 61 / .14); }
+  .stat { padding: 1.1rem 1.2rem; border-radius: 20px; background: #fff; font: 500 1.0625rem/1.25 var(--display); }
+  .stat b { display: block; font-size: clamp(2.6rem, 3.6vw, 3.4rem); font-weight: 700; line-height: .95; letter-spacing: -.02em; }
   time { font: 500 1rem/1 var(--display); }
-  h2 { font-size: clamp(1.8rem, 2.6vw, 2.4rem); }
+  h2 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); }
   .more { margin-top: auto; padding-top: .5rem; font: 600 1.125rem/1 var(--display); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
   .pink { background: var(--pink); } .mint { background: var(--mint); } .lilac { background: var(--lilac); }
   @media (max-width: 56rem) { .posts { grid-template-columns: 1fr; } }
