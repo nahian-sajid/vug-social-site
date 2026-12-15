@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { AUTHOR, DATE, POSTS } from '../../data/blog';
+import { AUTHOR, DATE, POSTS, minutes } from '../../data/blog';
 import { EMAIL, url } from '../../data/site';
 
 const files = import.meta.glob<string>('../../blog/*.html', { query: '?raw', import: 'default', eager: true });
@@ -15,8 +15,13 @@ const others = POSTS.filter((p) => p.slug !== post.slug);
 <Base title={`${post.title} | VUG Social`} description={post.summary}>
   <header class={`head wrap ${post.tone}`}>
     <a class="back" href={url('blog.html')}>All posts</a>
-    <h1>{post.title}</h1>
-    <p class="meta">By <a href={AUTHOR.href}>{AUTHOR.name}</a> · <time datetime={DATE.iso}>{DATE.label}</time></p>
+    <div class="top">
+      <div>
+        <h1>{post.title}</h1>
+        <p class="meta">By <a href={AUTHOR.href}>{AUTHOR.name}</a> · <time datetime={DATE.iso}>{DATE.label}</time> · {minutes(html)} min read</p>
+      </div>
+      <p class="stat"><b>{post.stat}</b><span>{post.statLabel}</span></p>
+    </div>
   </header>
   <div class="wrap body">
     <article set:html={html} />
@@ -33,6 +38,10 @@ const others = POSTS.filter((p) => p.slug !== post.slug);
   .back { display: inline-block; margin-bottom: 1.5rem; padding-block: .4rem; font: 600 1.0625rem/1 var(--display); text-decoration-thickness: 2px; }
   .back::before { content: '← '; }
   h1 { max-width: 18ch; font-size: clamp(2.6rem, 6.2vw, 6rem); }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+  .stat { flex: none; display: grid; gap: .4rem; width: min(17rem, 100%); padding: 1.5rem; border-radius: 28px; background: #fff; box-shadow: 0 6px 0 rgb(14 27 61 / .14); }
+  .stat b { font: 700 clamp(3.2rem, 5vw, 4.6rem)/.9 var(--display); letter-spacing: -.02em; }
+  .stat span { font: 500 1.125rem/1.25 var(--display); }
   .meta { margin-top: 1.4rem; font: 500 1.125rem/1.4 var(--display); }
   .pink { background: var(--pink); } .mint { background: var(--mint); } .lilac { background: var(--lilac); }
 
@@ -41,10 +50,16 @@ const others = POSTS.filter((p) => p.slug !== post.slug);
   article :global(p + p), article :global(h2 + p) { margin-top: 1rem; }
   article :global(h2) { margin: 2.75rem 0 .5rem; font-size: clamp(1.6rem, 2.6vw, 2.15rem); line-height: 1.08; }
   article :global(a) { text-decoration-thickness: 2px; }
+  article :global(.bars) { display: grid; gap: .6rem; margin: 1.5rem 0 2rem; padding: 1.4rem; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 rgb(14 27 61 / .1); list-style: none; }
+  article :global(.bars li) { position: relative; display: flex; align-items: center; gap: .9rem; min-height: 3rem; padding: .5rem .9rem; border-radius: 14px; isolation: isolate; font: 600 1.125rem/1.2 var(--display); }
+  article :global(.bars li::before) { content: ''; position: absolute; inset: 0 auto 0 0; z-index: -1; width: var(--v); min-width: 4.2rem; border-radius: 14px; background: var(--sky); transform-origin: left; animation: grow .9s var(--out) both; }
+  article :global(.bars b) { min-width: 3.3rem; font-weight: 700; }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { article :global(.bars li::before) { animation: none; } }
   aside { position: sticky; top: 7rem; display: grid; gap: .9rem; align-content: start; }
   aside h2 { font-size: 1.375rem; }
   .card { display: block; padding: 1.1rem 1.2rem; border-radius: 20px; box-shadow: 0 5px 0 rgb(14 27 61 / .14); font: 600 1.125rem/1.2 var(--display); text-decoration: none; transition: translate .12s, box-shadow .12s; }
   .card:hover { translate: 0 -2px; box-shadow: 0 7px 0 rgb(14 27 61 / .14); }
   aside p { margin-top: .5rem; font-size: 1rem; }
-  @media (max-width: 56rem) { .body { grid-template-columns: 1fr; } aside { position: static; } }
+  @media (max-width: 56rem) { .top { flex-direction: column; align-items: flex-start; } .body { grid-template-columns: 1fr; } aside { position: static; } }
 </style>
