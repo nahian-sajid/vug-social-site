@@ -1,0 +1,66 @@
+---
+import Page from '../layouts/Page.astro';
+import { url } from '../data/site';
+
+const WAYS = [
+  ['Sponsor a Mission', 'Provide financial support for the VUGS Across Canada mission or a specific campaign.', 'sun'],
+  ['Provide Prizes or Rewards', 'Contribute gift cards, merchandise, services, experiences, or other rewards for contests and giveaways.', 'pink'],
+  ['Support an Event', 'Provide food, event space, equipment, printing, or in-kind support for community events and activations.', 'mint'],
+  ['Help Us Reach More People', 'Promote VUG campaigns through your social media, newsletters, stores, community networks, or events.', 'sky'],
+  ['Support a Community Cause', 'Work with us on campaigns connected to nonprofits, food banks, student communities, or local organizations.', 'lilac'],
+  ['Create Something Custom', "Have another idea? We're open to building a partnership that fits your goals.", 'white'],
+];
+const OUTCOMES = [
+  ['More kindness', 'Help more people experience the power of a VUG.'],
+  ['Stronger communities', 'Support real connections across Canada.'],
+  ['Lasting impact', 'Be part of a movement that goes beyond a single event or campaign.'],
+];
+const RECEIVE = ['Logo on campaign & mission pages', 'Social media promotion', 'Event recognition', 'Campaign & in-app features', 'Giveaway & contest integration', 'Post-campaign impact reporting'];
+---
+<Page
+  title="Partner with us"
+  description="Businesses, organizations and community partners can help VUG Social spread kindness, connection and community across Canada."
+  heading="Partner with <span>VUG Social.</span>"
+  lead="Help us spread kindness, connection, and community across Canada. Together, we can bring more kindness to classrooms, campuses, workplaces, and communities, and help everyone get a VUG."
+  vuggie="proud"
+  subject="Partnering with VUG Social"
+  cta="Become a partner"
+  closer="Interested in partnering with us?"
+>
+  <section class="split">
+    <h2>Different ways to make a big impact</h2>
+    <p class="prose">VUG Social works with businesses, organizations, and community partners who want to support real-world and digital initiatives that make people feel seen. There are many ways your organization can support VUG Social. Here are a few.</p>
+  </section>
+  <div class="cards ways">
+    {WAYS.map(([title, text, tone]) => <article class={`tone-${tone}`}><h3>{title}</h3><p>{text}</p></article>)}
+  </div>
+
+  <section class="split">
+    <div>
+      <h2>Be part of the VUGS Across Canada mission.</h2>
+      <a class="btn" href={url('#mission')}>See the mission</a>
+    </div>
+    <div class="prose">
+      <p>Your support helps us bring the VUG experience to more people across Canada, from schools and campuses to workplaces and communities. Together, we can create millions of small moments where someone feels seen, valued, and connected.</p>
+      <p>The mission lives on the Karmaverse tab in the app. Every VUG sent counts toward the national total.</p>
+      <dl class="outcomes">{OUTCOMES.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="split">
+    <h2>Recognition that reflects your support</h2>
+    <div class="prose">
+      <p>We work with you to create a partnership that aligns with your goals. Depending on the partnership, sponsors and partners can receive:</p>
+      <ul class="checks">{RECEIVE.map((r) => <li>{r}</li>)}</ul>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .ways { margin-top: 2.5rem; }
+  .split .btn { margin-top: 1.75rem; }
+  .outcomes { display: grid; gap: .75rem; margin: .5rem 0 0; }
+  .outcomes div { padding: 1rem 1.2rem; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 rgb(14 27 61 / .1); }
+  .outcomes dt { font: 700 1.25rem/1.2 var(--display); }
+  .outcomes dd { margin: .2rem 0 0; font-size: 1.0625rem; }
+</style>

@@ -1,0 +1,60 @@
+---
+/** Layout for the small company pages: a sky header with a Vuggie, the page, and a contact band. */
+import Base from './Base.astro';
+import { EMAIL, url } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  lead: string;
+  vuggie?: string;
+  /** Subject line for the email button in the closing band */
+  subject?: string;
+  cta?: string;
+  closer?: string;
+}
+const { title, description, heading, lead, vuggie = 'sparkle', subject = 'Hello from givevugs.com', cta = 'Email us', closer = 'Talk to a real person.' } = Astro.props;
+const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
+---
+<Base title={`${title} | VUG Social`} description={description}>
+  <header class="hero wrap">
+    <div>
+      <h1 set:html={heading} />
+      <p class="lead">{lead}</p>
+    </div>
+    <img src={url(`vuggies/${vuggie}.webp`)} alt="" width="230" height="252" />
+  </header>
+
+  <div class="page wrap">
+    <slot />
+  </div>
+
+  <section class="band wrap">
+    <div>
+      <h2>{closer}</h2>
+      <p>We read every email at <a href={mail}>{EMAIL}</a>.</p>
+    </div>
+    <a class="btn ink" href={mail}>{cta}</a>
+  </section>
+</Base>
+
+<style>
+  .hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding-block: clamp(8rem, 18vh, 11rem) clamp(2.5rem, 5vw, 4rem); background: var(--sky); }
+  h1 { max-width: 12ch; font-size: clamp(3.2rem, 8.6vw, 8.4rem); }
+  h1 :global(span) { color: #fff; -webkit-text-stroke: .07em var(--ink); paint-order: stroke fill; }
+  .hero .lead { max-width: 40ch; margin-top: 1.5rem; color: var(--ink); }
+  .hero img { flex: none; width: clamp(7rem, 15vw, 13rem); }
+
+  .page { padding-block: clamp(3rem, 7vw, 6rem); }
+
+  .band { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; padding-block: clamp(3.5rem, 7vw, 5.5rem); background: var(--sun); }
+  .band h2 { font-size: clamp(2.2rem, 4.6vw, 4.2rem); }
+  .band p { margin-top: .6rem; font-size: 1.1875rem; }
+  .band a:not(.btn) { text-decoration-thickness: 2px; }
+
+  @media (max-width: 40rem) {
+    .hero { flex-direction: column-reverse; align-items: flex-start; }
+    .hero img { width: 7.5rem; }
+  }
+</style>

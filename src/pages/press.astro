@@ -1,0 +1,29 @@
+---
+import Page from '../layouts/Page.astro';
+import { url } from '../data/site';
+
+const FACTS = [
+  ['What it is', 'VUG Social, a free app for sharing how you really feel with the people who matter most.', 'sky'],
+  ['Who makes it', 'GiveVUGS Corporation, a private start-up in Calgary, Alberta, Canada.', 'sun'],
+  ['Where it’s available', 'Free on Google Play and the Apple App Store for Android and iOS users in Canada.', 'mint'],
+];
+---
+<Page
+  title="Press"
+  description="Press and media inquiries for VUG Social and GiveVUGS Corporation."
+  heading="Press &amp; <span>media.</span>"
+  lead="For all press and media inquiries, our team would love to hear from you."
+  vuggie="yell"
+  subject="Press inquiry"
+  closer="Working on a story?"
+>
+  <div class="cards">
+    {FACTS.map(([title, text, tone]) => <article class={`tone-${tone}`}><h3>{title}</h3><p>{text}</p></article>)}
+  </div>
+  <section class="split">
+    <h2>More about us</h2>
+    <div class="prose">
+      <p>Read <a href={url('about.html')}>why we built VUG</a> and meet the founders, or see the <a href={url('blog.html')}>studies we ran on loneliness and social media</a>.</p>
+    </div>
+  </section>
+</Page>

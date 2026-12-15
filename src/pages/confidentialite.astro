@@ -1,0 +1,14 @@
+---
+import Legal from '../layouts/Legal.astro';
+import html from '../legal/privacy.fr.html?raw';
+import { url } from '../data/site';
+---
+<Legal
+  lang="fr"
+  title="Politique de confidentialité"
+  description="Ce que VUG Social recueille, pourquoi, qui nous aide à faire fonctionner l’application et les choix qui s’offrent à vous."
+  intro="Ce que nous recueillons, pourquoi, qui nous aide à faire fonctionner l’application et les choix qui s’offrent à vous."
+  updated="Date d’entrée en vigueur : 13 octobre 2026"
+  html={html}
+  links={[{ label: 'Conditions d’utilisation', href: url('conditions.html') }, { label: 'English', href: url('privacy.html'), lang: 'en' }]}
+/>

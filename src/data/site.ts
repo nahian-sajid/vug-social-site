@@ -23,11 +23,13 @@ export const SOCIAL = [
 
 export const COMPANY = [
   ['About', url('about.html')],
-  ['Partners', 'https://givevugs.com/partners/'],
-  ['Blog', 'https://givevugs.com/blog/'],
-  ['Investors', 'https://givevugs.com/investors/'],
-  ['Careers', 'https://givevugs.com/careers/'],
-  ['Press', 'https://givevugs.com/press/'],
+  ['Partners', url('partners.html')],
+  ['Merchants', url('merchants.html')],
+  ['Blog', url('blog.html')],
+  ['Investors', url('investors.html')],
+  ['Careers', url('careers.html')],
+  ['Press', url('press.html')],
+  ['Contact', url('contact.html')],
 ] as const;
 
 export const LEGAL = [

@@ -1,0 +1,22 @@
+---
+import Page from '../layouts/Page.astro';
+import { url } from '../data/site';
+---
+<Page
+  title="Investors"
+  description="VUG Social is owned by GiveVUGS Corporation, a private start-up in Alberta, Canada. Our funding round is open."
+  heading="Our funding round is <span>open.</span>"
+  lead="VUG Social is proudly owned by GiveVUGS Corporation, a private start-up based in Alberta, Canada."
+  vuggie="angel"
+  subject="Investment opportunities"
+  cta="Get in touch"
+  closer="Interested in investing?"
+>
+  <section class="split">
+    <h2>Invest in real connection</h2>
+    <div class="prose">
+      <p>If you're interested in exploring investment opportunities with us, please reach out for more details.</p>
+      <p>Want to know who's behind it? <a href={url('about.html')}>Meet the founders</a>.</p>
+    </div>
+  </section>
+</Page>
