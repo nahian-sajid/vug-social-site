@@ -50,10 +50,13 @@ const others = POSTS.filter((p) => p.slug !== post.slug);
   article :global(p + p), article :global(h2 + p) { margin-top: 1rem; }
   article :global(h2) { margin: 2.75rem 0 .5rem; font-size: clamp(1.6rem, 2.6vw, 2.15rem); line-height: 1.08; }
   article :global(a) { text-decoration-thickness: 2px; }
-  article :global(.bars) { display: grid; gap: .6rem; margin: 1.5rem 0 2rem; padding: 1.4rem; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 rgb(14 27 61 / .1); list-style: none; }
-  article :global(.bars li) { position: relative; display: flex; align-items: center; gap: .9rem; min-height: 3rem; padding: .5rem .9rem; border-radius: 14px; isolation: isolate; font: 600 1.125rem/1.2 var(--display); }
-  article :global(.bars li::before) { content: ''; position: absolute; inset: 0 auto 0 0; z-index: -1; width: var(--v); min-width: 4.2rem; border-radius: 14px; background: var(--sky); transform-origin: left; animation: grow .9s var(--out) both; }
-  article :global(.bars b) { min-width: 3.3rem; font-weight: 700; }
+  article :global(.bars) { display: grid; gap: 1.1rem; margin: 1.5rem 0 2rem; padding: 1.5rem; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 rgb(14 27 61 / .1); list-style: none; }
+  article :global(.bars li) { position: relative; display: grid; grid-template-columns: 3.6rem 1fr; gap: .25rem .75rem; align-items: baseline; padding-bottom: 1.1rem; font: 600 1.125rem/1.25 var(--display); }
+  article :global(.bars li::after), article :global(.bars li::before) { content: ''; position: absolute; left: 0; bottom: 0; height: 10px; border-radius: 10px; }
+  article :global(.bars li::after) { right: 0; background: var(--sky-light); }
+  article :global(.bars li::before) { z-index: 1; width: var(--v); background: var(--sky-deep); transform-origin: left; animation: grow .9s var(--out) both; }
+  article :global(.bars b) { font-size: 1.375rem; font-weight: 700; }
+  article :global(.bars small) { display: block; margin-top: .25rem; font: 600 .9375rem/1.2 var(--body); color: var(--ink-soft); }
   @keyframes grow { from { transform: scaleX(0); } }
   @media (prefers-reduced-motion: reduce) { article :global(.bars li::before) { animation: none; } }
   aside { position: sticky; top: 7rem; display: grid; gap: .9rem; align-content: start; }
