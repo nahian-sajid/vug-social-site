@@ -33,6 +33,20 @@ const others = POSTS.filter((p) => p.slug !== post.slug);
   </div>
 </Base>
 
+<script>
+  import { isStill } from '../../scripts/motion';
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-dots]')) {
+    if (isStill()) fig.classList.add('in');
+    else new IntersectionObserver(([e], io) => { if (e.isIntersecting) { fig.classList.add('in'); io.disconnect(); } }, { threshold: .35 }).observe(fig);
+    const buttons = [...fig.querySelectorAll<HTMLButtonElement>('button[data-k]')];
+    for (const b of buttons) b.addEventListener('click', () => {
+      const on = fig.dataset.pick !== b.dataset.k;
+      if (on) fig.dataset.pick = b.dataset.k; else delete fig.dataset.pick;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(on && x === b)));
+    });
+  }
+</script>
+
 <style>
   .head { padding-block: clamp(8rem, 17vh, 10rem) clamp(2.5rem, 5vw, 4rem); }
   .back { display: inline-block; margin-bottom: 1.5rem; padding-block: .4rem; font: 600 1.0625rem/1 var(--display); text-decoration-thickness: 2px; }
@@ -57,6 +71,27 @@ const others = POSTS.filter((p) => p.slug !== post.slug);
   article :global(.bars li::before) { z-index: 1; width: var(--v); background: var(--sky-deep); transform-origin: left; animation: grow .9s var(--out) both; }
   article :global(.bars b) { font-size: 1.375rem; font-weight: 700; }
   article :global(.bars small) { display: block; margin-top: .25rem; font: 600 .9375rem/1.2 var(--body); color: var(--ink-soft); }
+  article :global(.dots) { margin: 1.5rem 0 2.25rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: 28px; background: #fff; box-shadow: 0 6px 0 rgb(14 27 61 / .12); }
+  article :global(.dots figcaption) { font: 600 clamp(1.4rem, 2.4vw, 1.9rem)/1.15 var(--display); }
+  article :global(.dots figcaption b) { color: var(--pink-deep); }
+  article :global(.dots figcaption span) { display: block; margin-top: .4rem; font: 600 1rem/1.4 var(--body); color: var(--ink-soft); }
+  article :global(.dots .grid) { display: grid; grid-template-columns: repeat(20, 1fr); gap: clamp(4px, 1vw, 8px); margin: 1.5rem 0; }
+  article :global(.dots .grid span) { aspect-ratio: 1; border-radius: 50%; background: var(--c); transition: opacity .25s, scale .35s var(--spring); }
+  article :global(.js .dots:not(.in) .grid span) { scale: 0; }
+  article :global(.dots.in .grid span) { animation: dotpop .55s var(--spring) calc(var(--i) * 14ms) both; }
+  article :global(.dots[data-pick] .grid span) { opacity: .15; scale: .7; }
+  article :global(.dots[data-pick='1'] .grid .k1), article :global(.dots[data-pick='2'] .grid .k2), article :global(.dots[data-pick='3'] .grid .k3),
+  article :global(.dots[data-pick='4'] .grid .k4), article :global(.dots[data-pick='5'] .grid .k5) { opacity: 1; scale: 1.15; }
+  article :global(.dots .key) { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; list-style: none; }
+  article :global(.dots .key button) { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: .5rem .9rem; border: 0; border-radius: 14px; background: var(--cream); box-shadow: 0 3px 0 rgb(14 27 61 / .12); font: 600 1rem/1 var(--display); cursor: pointer; transition: translate .12s, box-shadow .12s, background .2s; }
+  article :global(.dots .key button:hover) { translate: 0 -1px; }
+  article :global(.dots .key button[aria-pressed='true']) { background: var(--ink); color: #fff; }
+  article :global(.dots .key i) { width: .9rem; height: .9rem; border-radius: 50%; background: var(--c); }
+  article :global(.dots .key b) { font-weight: 700; opacity: .7; }
+  article :global(.dots .k1) { --c: var(--red); } article :global(.dots .k2) { --c: var(--orange); } article :global(.dots .k3) { --c: var(--sun); }
+  article :global(.dots .k4) { --c: var(--mint-deep); } article :global(.dots .k5) { --c: var(--sky-deep); }
+  @keyframes dotpop { from { scale: 0; } 60% { scale: 1.25; } to { scale: 1; } }
+  @media (max-width: 40rem) { article :global(.dots .grid) { grid-template-columns: repeat(10, 1fr); } }
   @keyframes grow { from { transform: scaleX(0); } }
   @media (prefers-reduced-motion: reduce) { article :global(.bars li::before) { animation: none; } }
   aside { position: sticky; top: 7rem; display: grid; gap: .9rem; align-content: start; }
