@@ -1,0 +1,33 @@
+---
+import Page from '../layouts/Page.astro';
+
+const OPENINGS = [
+  'Intermediate/Senior Full-Stack Developer (with React Native, Firebase/GCP, DevOps experience)',
+  'Intermediate/Senior Backend Developer',
+  'Cloud Analytics/Big Data/Machine Learning Analyst',
+  'UI/UX Specialist',
+  'Intermediate/Senior Social Media/Advertising/Marketing Specialist',
+];
+---
+<Page
+  title="Careers"
+  description="Join the VUG Social team in Calgary. Flexible full-time, part-time and contract positions."
+  heading="Join our <span>team.</span>"
+  lead="We're always on the lookout for talented people to fill flexible full-time, part-time, and contract positions. If you're passionate about what we do, we'd love to hear from you."
+  vuggie="chill"
+  subject="Job application"
+  cta="Send your CV"
+  closer="Think you'd be a great fit?"
+>
+  <section class="split">
+    <h2>Current openings</h2>
+    <div class="prose">
+      <ul class="checks one">{OPENINGS.map((o) => <li>{o}</li>)}</ul>
+      <p>Send us a short summary of your CV. Due to the high volume of applications, we can only respond to selected candidates. For the latest openings, check our listings on Indeed.</p>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .checks.one { grid-template-columns: 1fr; }
+</style>

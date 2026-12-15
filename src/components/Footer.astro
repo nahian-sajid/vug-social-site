@@ -9,7 +9,7 @@ import { COMPANY, EMAIL, LEGAL, SOCIAL, url } from '../data/site';
     <nav aria-label="Legal"><h2>Fine print</h2>
       {LEGAL.map(([label, href]) => <a href={href}>{label}</a>)}
       <a href={url('conditions.html')} lang="fr" hreflang="fr">Conditions</a>
-      <a href="https://givevugs.com/politique-de-confidentialite/" lang="fr" hreflang="fr">Confidentialité</a>
+      <a href={url('confidentialite.html')} lang="fr" hreflang="fr">Confidentialité</a>
     </nav>
   </div>
   <div class="fine">

@@ -1,0 +1,38 @@
+---
+import Page from '../layouts/Page.astro';
+import { DATE, POSTS } from '../data/blog';
+import { url } from '../data/site';
+---
+<Page
+  title="Blog"
+  description="Studies and notes from the VUG Social team on loneliness, social media and staying close to the people who matter."
+  heading="Why people <span>feel alone.</span>"
+  lead="In spring 2022 we surveyed 100 frequent social media users across Canada and the US about how they use social apps, and how they feel."
+  vuggie="nerd"
+  subject="About your study"
+  closer="Want to know more about the study?"
+>
+  <ul class="posts">
+    {POSTS.map((p) => (
+      <li>
+        <a class={p.tone} href={url(`blog/${p.slug}.html`)}>
+          <time datetime={DATE.iso}>{DATE.label}</time>
+          <h2>{p.title}</h2>
+          <p>{p.summary}</p>
+          <span class="more">Read it</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Page>
+
+<style>
+  .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .posts a { display: flex; flex-direction: column; gap: .9rem; height: 100%; padding: 2rem; border-radius: 32px; box-shadow: 0 6px 0 rgb(14 27 61 / .14); text-decoration: none; transition: translate .15s var(--out), box-shadow .15s; }
+  .posts a:hover { translate: 0 -3px; box-shadow: 0 9px 0 rgb(14 27 61 / .14); }
+  time { font: 500 1rem/1 var(--display); }
+  h2 { font-size: clamp(1.8rem, 2.6vw, 2.4rem); }
+  .more { margin-top: auto; padding-top: .5rem; font: 600 1.125rem/1 var(--display); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+  .pink { background: var(--pink); } .mint { background: var(--mint); } .lilac { background: var(--lilac); }
+  @media (max-width: 56rem) { .posts { grid-template-columns: 1fr; } }
+</style>
